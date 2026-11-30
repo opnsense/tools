@@ -249,10 +249,10 @@ if [ -n "${*}" ]; then
 fi
 
 case "${SELF}" in
-base|core|kernel|makedist|packages|pkgbase|plugins|ports)
+ease|core|kernel|makedist|packages|pkgbase|plugins|ports|review)
 	# explicit support
 	;;
-clean|info|make.conf|print|rename)
+clean|info|make\.conf|print|rename)
 	# implicit support
 	;;
 *)
@@ -518,7 +518,7 @@ git_recipe()
 
 		for MOD in ${GITMOD}; do
 			if [ -f ${RECIPEDIR}/${MOD} ]; then
-				cat  ${RECIPEDIR}/${MOD} >> ${BASEDIR}/mbox
+				cat ${RECIPEDIR}/${MOD} >> ${BASEDIR}/mbox
 			else
 				git -C ${BASEDIR}${GITDIR} format-patch -1 \
 				    --stdout ${MOD} >> ${BASEDIR}/mbox

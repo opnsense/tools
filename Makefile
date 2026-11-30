@@ -28,8 +28,8 @@ STEPS=		audit arm base boot chroot clean clone compress confirm \
 		connect core distfiles download dvd fingerprint info \
 		kernel list make.conf makedist nano obsolete options \
 		packages pkgbase plugins ports prefetch print rebase \
-		release rename serial sign skim sync test tests update \
-		upload verify vga vm xtools
+		release rename review serial sign skim sync test tests \
+		update upload verify vga vm xtools
 SCRIPTS=	custom distribution hotfix nightly patch pkgver source watch
 
 .PHONY:		${STEPS} ${SCRIPTS}
