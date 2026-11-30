@@ -252,7 +252,7 @@ case "${SELF}" in
 base|core|kernel|makedist|packages|pkgbase|plugins|ports)
 	# explicit support
 	;;
-clean|info|make.conf|print)
+clean|info|make.conf|print|rename)
 	# implicit support
 	;;
 *)
