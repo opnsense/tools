@@ -1218,7 +1218,7 @@ bundle_packages()
 		generate_signature ${AUXSET}
 	fi
 
-	sh ./clean.sh ports
+	sh ./clean.sh packages
 
 	echo -n ">>> Creating package mirror set for ${PACKAGEVER}... "
 	tar -C ${BASEDIR}${PACKAGESDIR}-new -cf ${PACKAGESET} .

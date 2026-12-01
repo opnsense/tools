@@ -98,7 +98,7 @@ for DIR in $(find ${REPODIR} -d 2); do
 	esac
 done
 
-sh ./clean.sh pkgbase
+sh ./clean.sh ${SELF}
 
 PKGBASESET=${SETSDIR}/pkgbase-${PRODUCT_VERSION}-${PRODUCT_ARCH}.tar
 generate_set ${REPODIR} ${PKGBASESET}

@@ -99,8 +99,7 @@ for ARG in ${@}; do
 		done
 		;;
 	packages)
-		echo ">>> Removing packages including aux set"
-		rm -f ${SETSDIR}/aux-*-${PRODUCT_ARCH}.*
+		echo ">>> Removing packages set"
 		rm -f ${SETSDIR}/packages-*-${PRODUCT_ARCH}.*
 		;;
 	plugins)
@@ -111,10 +110,6 @@ for ARG in ${@}; do
 			remove_packages ${STAGEDIR} ${PRODUCT_PLUGINS}
 			bundle_packages ${STAGEDIR} '' plugins
 		fi
-		;;
-	ports)
-		echo ">>> Removing packages set"
-		rm -f ${SETSDIR}/packages-*-${PRODUCT_ARCH}.*
 		;;
 	release)
 		echo ">>> Removing release set"
