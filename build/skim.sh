@@ -267,7 +267,7 @@ Taken from: ${FROM}"
 				cp -a ${PORTSREFDIR}/${ENTRY} ${PORTSDIR}/
 				git -C ${PORTSDIR} add ${ENTRY}
 			done
-			git ${PORTSDIR} commit -m \
+			git -C ${PORTSDIR} commit -m \
 "Framework: sync with upstream
 
 Taken from: ${FROM}"
