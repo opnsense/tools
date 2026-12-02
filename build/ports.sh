@@ -270,12 +270,9 @@ UNAME_r=\$(freebsd-version)
 				echo ">>> Remove package '\${PKGNAME}' and rerun the build or fix current branch."
 				exit 11
 			fi
-
-			# already found
-			continue
+		else
+			cp ${PACKAGESDIR}-cache/All/\${PKGID}.pkg ${PACKAGESDIR}/All
 		fi
-
-		cp ${PACKAGESDIR}-cache/All/\${PKGID}.pkg ${PACKAGESDIR}/All
 
 		if echo "\${BUILDDEPS}" | grep -Fxq "\${PKGID}"; then
 			touch ${PACKAGESDIR}/.Build/\${PKGNAME}
