@@ -41,7 +41,7 @@ fi
 STAGE1=${STAGE1:-"clean-obj update info base kernel xtools distfiles clean-${CLEAN}"}
 
 # Stage 2 centers around ports, packages and QA for partial or full rebuild
-STAGE2=${STAGE2:-"obsolete options ports plugins core audit test clean-obj"}
+STAGE2=${STAGE2:-"obsolete options ports plugins core packages audit test clean-obj"}
 
 # Do not error out on these optional targets
 NOERROR=${NOERROR:-"distfiles obsolete options audit test"}
