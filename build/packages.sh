@@ -47,6 +47,8 @@ remove_packages ${STAGEDIR} ${@}
 # done is stripping the auxiliary packages that are only needed for
 # the build and further testing.
 
+mkdir -p ${STAGEDIR}${PACKAGESDIR}/.Run
+
 for PKG in $(cd ${STAGEDIR}; find .${PACKAGESDIR}/All -type f); do
 	PKGNAME=$(basename ${PKG%-[0-9]*})
 
@@ -61,10 +63,12 @@ for PKG in $(cd ${STAGEDIR}; find .${PACKAGESDIR}/All -type f); do
 
 		mkdir -p ${STAGEDIR}${PACKAGESDIR}-aux/All
 		mv ${STAGEDIR}/${PKG} ${STAGEDIR}${PACKAGESDIR}-aux/All
+	else
+		touch ${STAGEDIR}${PACKAGESDIR}/.Run/${PKGNAME}
 	fi
 done
 
-# remove the hints from the resulting packages set
-rm -rf ${STAGEDIR}${PACKAGESDIR}/.Build ${STAGEDIR}${PACKAGESDIR}/.Run
+# remove the build hints from the resulting packages set
+rm -rf ${STAGEDIR}${PACKAGESDIR}/.Build
 
 bundle_packages ${STAGEDIR} ${SELF}
