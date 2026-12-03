@@ -527,8 +527,8 @@ git_recipe()
 
 		GIT_COMMITTER_NAME="${PRODUCT_NAME} Tools" \
 		    GIT_COMMITTER_EMAIL="${PRODUCT_EMAIL}" \
-		    git -C ${BASEDIR}${GITDIR} am --no-3way \
-		    --committer-date-is-author-date ${BASEDIR}/mbox
+		    git -C ${BASEDIR}${GITDIR} am --whitespace=nowarn \
+		    --no-3way --committer-date-is-author-date ${BASEDIR}/mbox
 	fi
 
 	REPO_HASH=$(git -C ${BASEDIR}${GITDIR} rev-parse --short=9 HEAD)
