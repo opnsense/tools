@@ -249,7 +249,7 @@ if [ -n "${*}" ]; then
 fi
 
 case "${SELF}" in
-ease|core|kernel|makedist|packages|pkgbase|plugins|ports|review)
+base|core|kernel|makedist|packages|pkgbase|plugins|ports|review)
 	# explicit support
 	;;
 clean|info|make\.conf|print|rename)
