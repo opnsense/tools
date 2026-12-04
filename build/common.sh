@@ -1148,6 +1148,71 @@ report_packages()
 	fi
 }
 
+bundle_aux()
+{
+	local BASEDIR=${1}
+	# XXX use this like bundle_packages to handle done markers
+	local SELF=${2}
+
+	git_version ${PORTSDIR}
+
+	# clean up in case of partial run
+	rm -rf ${BASEDIR}${PACKAGESDIR}-aux
+
+	mkdir -p ${BASEDIR}${PACKAGESDIR}/.Run
+
+	for PKG in $(cd ${BASEDIR}; find .${PACKAGESDIR}/All -type f); do
+		PKGNAME=$(basename ${PKG%-[0-9]*})
+
+		# only treat build dependencies as aux packages when they
+		# are also not marked as runtime dependencies -- if they
+		# already existed they were not added and not marked which
+		# means we keep their status quo of runtime dependency
+		if [ -f ${BASEDIR}${PACKAGESDIR}/.Build/${PKGNAME} -a \
+		    ! -f ${BASEDIR}${PACKAGESDIR}/.Run/${PKGNAME} ]; then
+			echo ">>> Moving auxiliary package ${PKGNAME}" \
+			    >> ${BASEDIR}/.pkg-msg
+
+			mkdir -p ${BASEDIR}${PACKAGESDIR}-aux/All \
+			    ${BASEDIR}${PACKAGESDIR}-aux/.Build
+
+			mv ${BASEDIR}/${PKG} ${BASEDIR}${PACKAGESDIR}-aux/All
+			touch ${BASEDIR}${PACKAGESDIR}-aux/.Build/${PKGNAME}
+		else
+			# package stays but marker could have been implicit
+			touch ${BASEDIR}${PACKAGESDIR}/.Run/${PKGNAME}
+		fi
+	done
+
+	rm -rf ${BASEDIR}${PACKAGESDIR}/.Build
+
+	if [ ! -d ${BASEDIR}${PACKAGESDIR}-aux ]; then
+		return
+	fi
+
+	SIGNARGS=
+
+	if [ -n "$(${PRODUCT_SIGNCHK})" ]; then
+		SIGNARGS="signing_command: ${PRODUCT_SIGNCMD}"
+	fi
+
+	# generate index files (XXX ideally from a chroot)
+	pkg repo ${BASEDIR}${PACKAGESDIR}-aux/ ${SIGNARGS}
+
+	echo ${SRCABI} > ${BASEDIR}${PACKAGESDIR}-aux/.abi_hint
+
+	PACKAGEVER="${PRODUCT_VERSION}-${PRODUCT_ARCH}"
+	AUXSET="${SETSDIR}/aux-${PACKAGEVER}.tar"
+
+	sh ./clean.sh aux
+
+	echo -n ">>> Creating aux package set for ${PACKAGEVER}... "
+	tar -C ${BASEDIR}${PACKAGESDIR}-aux -cf ${AUXSET} .
+	echo "done"
+
+	generate_signature ${AUXSET}
+}
+
 bundle_packages()
 {
 	local BASEDIR=${1}
@@ -1187,10 +1252,12 @@ bundle_packages()
 	# push packages to home location
 	cp ${BASEDIR}${PACKAGESDIR}/All/* ${BASEDIR}${PACKAGESDIR}-new/All
 
-	for DIR in ${BASEDIR}${PACKAGESDIR}/.Build \
-	    ${BASEDIR}${PACKAGESDIR}/.Run; do
-		[ -d ${DIR} ] && cp -R ${DIR} ${BASEDIR}${PACKAGESDIR}-new/
-	done
+	mkdir -p ${BASEDIR}${PACKAGESDIR}/.Run
+	cp -R ${BASEDIR}${PACKAGESDIR}/.Run ${BASEDIR}${PACKAGESDIR}-new/
+
+	if [ -d ${BASEDIR}${PACKAGESDIR}/.Build ]; then
+		cp -R ${BASEDIR}${PACKAGESDIR}/.Build ${BASEDIR}${PACKAGESDIR}-new/
+	fi
 
 	SIGNARGS=
 
@@ -1217,22 +1284,6 @@ bundle_packages()
 
 	PACKAGEVER="${PRODUCT_VERSION}-${PRODUCT_ARCH}"
 	PACKAGESET="${SETSDIR}/packages-${PACKAGEVER}.tar"
-	AUXSET="${SETSDIR}/aux-${PACKAGEVER}.tar"
-
-	if [ -d ${BASEDIR}${PACKAGESDIR}-aux ]; then
-		sh ./clean.sh aux
-
-		# generate index files (XXX ideally from a chroot)
-		pkg repo ${BASEDIR}${PACKAGESDIR}-aux/ ${SIGNARGS}
-
-		echo ${SRCABI} > ${BASEDIR}${PACKAGESDIR}-aux/.abi_hint
-
-		echo -n ">>> Creating aux package set for ${PACKAGEVER}... "
-		tar -C ${BASEDIR}${PACKAGESDIR}-aux -cf ${AUXSET} .
-		echo "done"
-
-		generate_signature ${AUXSET}
-	fi
 
 	sh ./clean.sh packages
 
