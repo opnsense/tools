@@ -119,6 +119,7 @@ fi
 if extract_packages ${STAGEDIR}; then
 	AUXSET=$(find_set aux)
 	if [ -f "${AUXSET}" ]; then
+		# XXX reuse .Build markers from the aux set when present
 		mkdir -p ${STAGEDIR}${PACKAGESDIR}/Aux ${STAGEDIR}${PACKAGESDIR}/.Build
 		tar -C ${STAGEDIR}${PACKAGESDIR}/Aux -xpf ${AUXSET} ./All
 		for FILE in $(find ${STAGEDIR}${PACKAGESDIR}/Aux/All -name "*.pkg"); do
