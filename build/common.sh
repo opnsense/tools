@@ -1132,10 +1132,26 @@ EOF
 	fi
 }
 
+check_packages()
+{
+	local BASEDIR=${1}
+
+	if [ -f ${BASEDIR}/.pkg-msg ]; then
+		echo ">>> WARNING: The build provided additional info."
+		cat ${BASEDIR}/.pkg-msg
+	fi
+
+	if [ -f ${BASEDIR}/.pkg-err ]; then
+		echo ">>> ERROR: The build encountered fatal issues!"
+		cat ${BASEDIR}/.pkg-err
+		exit 1
+	fi
+}
+
 bundle_packages()
 {
-	BASEDIR=${1}
-	SELF=${2}
+	local BASEDIR=${1}
+	local SELF=${2}
 
 	shift || true
 	shift || true
@@ -1228,16 +1244,7 @@ bundle_packages()
 
 	(cd ${SETSDIR}; ls -lah packages-${PACKAGEVER}.*)
 
-	if [ -f ${BASEDIR}/.pkg-msg ]; then
-		echo ">>> WARNING: The build provided additional info."
-		cat ${BASEDIR}/.pkg-msg
-	fi
-
-	if [ -f ${BASEDIR}/.pkg-err ]; then
-		echo ">>> ERROR: The build encountered fatal issues!"
-		cat ${BASEDIR}/.pkg-err
-		exit 1
-	fi
+	check_packages ${BASEDIR}
 }
 
 setup_packages()
