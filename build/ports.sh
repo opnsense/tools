@@ -293,7 +293,7 @@ trap - 2
 
 if [ "${RET}" = "11" ]; then
 	# stop before bundling on this particular edge case
-	check_packages ${STAGEDIR}
+	report_packages ${STAGEDIR}
 fi
 
 bundle_packages ${STAGEDIR} ${SELF} ${DEPS}

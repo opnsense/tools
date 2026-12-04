@@ -1132,7 +1132,7 @@ EOF
 	fi
 }
 
-check_packages()
+report_packages()
 {
 	local BASEDIR=${1}
 
@@ -1244,7 +1244,7 @@ bundle_packages()
 
 	(cd ${SETSDIR}; ls -lah packages-${PACKAGEVER}.*)
 
-	check_packages ${BASEDIR}
+	report_packages ${BASEDIR}
 }
 
 setup_packages()
