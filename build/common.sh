@@ -532,7 +532,7 @@ git_recipe()
 	fi
 
 	REPO_HASH=$(git -C ${BASEDIR}${GITDIR} rev-parse --short=9 HEAD)
-	REPO_TREE=$(git -C ${BASEDIR}${GITDIR} write-tree)
+	REPO_TREE=$(git -C ${BASEDIR}${GITDIR} rev-parse --short=9 'HEAD^{tree}')
 
 	export REPO_HASH REPO_TREE
 
