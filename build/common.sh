@@ -1153,6 +1153,7 @@ bundle_aux()
 	local BASEDIR=${1}
 	# XXX use this like bundle_packages to handle done markers
 	local SELF=${2}
+	local COUNT=0
 
 	git_version ${PORTSDIR}
 
@@ -1170,14 +1171,12 @@ bundle_aux()
 		# means we keep their status quo of runtime dependency
 		if [ -f ${BASEDIR}${PACKAGESDIR}/.Build/${PKGNAME} -a \
 		    ! -f ${BASEDIR}${PACKAGESDIR}/.Run/${PKGNAME} ]; then
-			echo ">>> Moving auxiliary package ${PKGNAME}" \
-			    >> ${BASEDIR}/.pkg-msg
-
 			mkdir -p ${BASEDIR}${PACKAGESDIR}-aux/All \
 			    ${BASEDIR}${PACKAGESDIR}-aux/.Build
 
 			mv ${BASEDIR}/${PKG} ${BASEDIR}${PACKAGESDIR}-aux/All
 			touch ${BASEDIR}${PACKAGESDIR}-aux/.Build/${PKGNAME}
+			COUNT=$((COUNT + 1))
 		else
 			# package stays but marker could have been implicit
 			touch ${BASEDIR}${PACKAGESDIR}/.Run/${PKGNAME}
@@ -1189,6 +1188,8 @@ bundle_aux()
 	if [ ! -d ${BASEDIR}${PACKAGESDIR}-aux ]; then
 		return
 	fi
+
+	echo ">>> Bundling auxiliary packages: ${COUNT}" >> ${BASEDIR}/.pkg-msg
 
 	SIGNARGS=
 
@@ -1217,6 +1218,7 @@ bundle_packages()
 {
 	local BASEDIR=${1}
 	local SELF=${2}
+	local COUNT=0
 
 	shift || true
 	shift || true
@@ -1272,10 +1274,11 @@ bundle_packages()
 		    | grep ^Name | awk '{ print $3; }')
 		LATESTDIR=${BASEDIR}${PACKAGESDIR}-new/Latest
 		ln -sfn ../${PKGFILE} ${LATESTDIR}/${PKGINFO}.pkg
-		generate_signature \
-		    ${BASEDIR}${PACKAGESDIR}-new/Latest/${PKGINFO}.pkg \
-		    mute
+		generate_signature ${BASEDIR}${PACKAGESDIR}-new/Latest/${PKGINFO}.pkg mute
+		COUNT=$((COUNT + 1))
 	done
+
+	echo ">>> Bundling standard packages: ${COUNT}" >> ${BASEDIR}/.pkg-msg
 
 	# generate index files (XXX ideally from a chroot)
 	pkg repo ${BASEDIR}${PACKAGESDIR}-new/ ${SIGNARGS}
