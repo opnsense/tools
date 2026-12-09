@@ -67,7 +67,7 @@ export EXTRABRANCH=
 make update-plugins
 
 for PLUGIN in ${MISSING}; do
-	if [ ! -d ${PLUGINSDIR}/${PLUGIN} ]; then
+	if [ ! -f ${PLUGINSDIR}/${PLUGIN}/Makefile ]; then
 		echo ">>> Cannot continue without missing plugin ${PLUGIN}"
 		exit 1
 	fi

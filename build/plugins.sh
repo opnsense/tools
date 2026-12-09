@@ -70,7 +70,11 @@ for BRANCH in ${EXTRABRANCH} ${PLUGINSBRANCH}; do
 	for PLUGIN_ORIGIN in ${PLUGINSLIST}; do
 		PLUGIN=${PLUGIN_ORIGIN%%@*}
 
-		if [ ! -d ${STAGEDIR}${PLUGINSDIR}/${PLUGIN} ]; then
+		if [ ! -f ${STAGEDIR}${PLUGINSDIR}/${PLUGIN}/Makefile ]; then
+			if [ ${BRANCH} = ${PLUGINSBRANCH} ]; then
+				echo "Missing mandatory plugin: ${PLUGIN}" >&2
+				exit 1
+			fi
 			continue
 		fi
 
@@ -88,13 +92,6 @@ for BRANCH in ${EXTRABRANCH} ${PLUGINSBRANCH}; do
 	for PLUGIN_ORIGIN in ${PLUGIN_LIST} ${PLUGIN_DEFER}; do
 		VARIANT=${PLUGIN_ORIGIN##*@}
 		PLUGIN=${PLUGIN_ORIGIN%%@*}
-
-		if [ ${BRANCH} != ${PLUGINSBRANCH} -a \
-		    ! -d ${STAGEDIR}${PLUGINSDIR}/${PLUGIN} ]; then
-			# require plugins in the main branch but
-			# not in extra branches to allow for drift
-			continue
-		fi
 
 		PLUGIN_ARGS=${_PLUGIN_ARGS}
 		if [ ${VARIANT} != ${PLUGIN} ]; then
