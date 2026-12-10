@@ -100,6 +100,8 @@ else
 	run_stage packages hotfix
 fi
 
+[ -n "${RECIPE}" ] && make rename-aux,packages VERSION=${RECIPE}
+
 if [ -n "${MSGS}" ]; then
 	echo "=============================================================="
 	echo ">>> WARNING: The hotfixing provided additional info."

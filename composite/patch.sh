@@ -44,4 +44,3 @@ if [ -z "${TARGET}" ]; then
 fi
 
 make RECIPE=${RECIPE} hotfix-"${TARGET}"
-make rename-aux,packages VERSION=${RECIPE}
