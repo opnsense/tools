@@ -38,12 +38,18 @@ fi
 
 verify_recipe
 
-DIFF="$(which delta 2> /dev/null || echo cat)"
+review_out()
+{
+	local PATTERN="$(printf '\013')^From.[0-9a-f]{40}.*"
 
-if [ "${DIFF}" != "cat" ]; then
-	# package name is "git-delta"
-	DIFF="${DIFF} --color-only --pager=never --syntax-theme=none"
-fi
+	if which delta > /dev/null 2>&1; then
+		# package name is "git-delta"
+		delta --color-only --syntax-theme=none --paging=always \
+		    --pager="less -R -p '${PATTERN}'"
+	else
+		less -R -p "${PATTERN}"
+	fi
+}
 
 mbox_out()
 {
@@ -65,4 +71,4 @@ mbox_out()
 	for MOD in ${COREMOD}; do
 		mbox_out ${MOD} ${COREDIR};
 	done
-) | ${DIFF} | less -R -p "$(printf '\013')^From.[0-9a-f]{40}.*"
+) | review_out
