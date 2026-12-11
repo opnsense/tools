@@ -39,7 +39,6 @@ fi
 verify_recipe
 
 DIFF="$(which delta 2> /dev/null || echo cat)"
-LESS=$(echo less -R -p "$(printf '\013')^From.[0-9a-f]{40}.*")
 
 if [ "${DIFF}" != "cat" ]; then
 	# package name is "git-delta"
@@ -51,7 +50,7 @@ mbox_out()
 	if [ -f ${RECIPEDIR}/${1} ]; then
 		cat ${RECIPEDIR}/${1}
 	else
-		git -C ${2} --no-pager \
+		git -C ${2} --no-pager -c promisor.quiet=true \
 		    format-patch -1 --stdout ${1}
 	fi
 }
@@ -66,4 +65,4 @@ mbox_out()
 	for MOD in ${COREMOD}; do
 		mbox_out ${MOD} ${COREDIR};
 	done
-) | ${DIFF} | ${LESS}
+) | ${DIFF} | less -R -p "$(printf '\013')^From.[0-9a-f]{40}.*"
