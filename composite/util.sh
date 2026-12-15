@@ -40,7 +40,7 @@ load_core_version()
 	fi
 
 	COREFILE=$(basename ${COREFILE%.pkg})
-	COREFILE=${COREFILE%_*}
+	COREFILE=${COREFILE%[p_]*}
 
 	echo ${COREFILE##*-}
 }
