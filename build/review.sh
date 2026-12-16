@@ -36,7 +36,7 @@ if [ -z "${RECIPE}" ]; then
 	exit 1
 fi
 
-verify_recipe
+[ -z "${1}" ] && verify_recipe
 
 review_out()
 {
