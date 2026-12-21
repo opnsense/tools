@@ -366,10 +366,11 @@ git_pull()
 
 git_version()
 {
+	git_describe ${1}
+	export PRODUCT_HASH=${REPO_COMMENT}
+
 	if [ -z "$(echo ${PRODUCT_VERSION} | tr -d 0-9)" ]; then
-		git_describe ${1}
 		export PRODUCT_VERSION=${REPO_VERSION}
-		export PRODUCT_HASH=${REPO_COMMENT}
 	fi
 
 	if [ -z "${PRODUCT_VERSION%%*/*}" ]; then
