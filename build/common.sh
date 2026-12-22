@@ -503,7 +503,7 @@ git_recipe()
 		GITMOD=
 		;;
 	*)
-		echo ">>> Recipies do not support ${GITREPO}" >&2
+		echo ">>> Recipes do not support ${GITREPO}" >&2
 		exit 1
 		;;
 	esac
