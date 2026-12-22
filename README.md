@@ -165,8 +165,8 @@ images directory and core package version alignment:
 
     # make distribution
 
-Cross-building for other architecures
--------------------------------------
+Cross-building for other architectures
+--------------------------------------
 
 This feature is currently experimental and requires installation
 of packages for cross building / user mode emulation and additional
@@ -555,14 +555,14 @@ of similar packages.  For ports, port origins matching ports.conf content
 are also allowed for hidden dependency rebuilds.
 
 Last but not least, the patch step allows to build packages from repeatable
-recipies:
+recipes:
 
     # make patch RECIPE=<recipe-version>
 
 Although patch uses the hotfix infrastructure it aims to provide a clean
 wrapper around it.  RECIPE can also be used on a full build run if desired.
 
-Recipies are stored under config/<abi>/recipe/ and are made of .conf file
+Recipes are stored under config/<abi>/recipe/ and are made of .conf file
 and a .dist file.  The name of the files is the recipe name, typically
 an annotated release version number.  In the .conf file are the descriptions
 of additional modifications and the .dist file is required to be generated
