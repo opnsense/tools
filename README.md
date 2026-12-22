@@ -166,7 +166,7 @@ images directory and core package version alignment:
     # make distribution
 
 Cross-building for other architectures
--------------------------------------
+--------------------------------------
 
 This feature is currently experimental and requires installation
 of packages for cross building / user mode emulation and additional
