@@ -39,14 +39,14 @@ upload()
 
 for ARG in ${@}; do
 	case ${ARG} in
-	arm|dvd|nano|serial|vga|vm)
-		upload ${ARG} ${IMAGESDIR} "*-${ARG}-*${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}*"
+	arm)
+		upload ${ARG} ${IMAGESDIR} "*-${ARG}-${PRODUCT_DEVICE}-*"
 		;;
-	aux|distfiles|packages|pkgbase|release|tests)
+	dvd|nano|serial|vga|vm)
+		upload ${ARG} ${IMAGESDIR} "*-${ARG}-*"
+		;;
+	aux|base|distfiles|kernel|packages|pkgbase|release|tests)
 		upload ${ARG} ${SETSDIR} "${ARG}-*"
-		;;
-	base|kernel)
-		upload ${ARG} ${SETSDIR} "${ARG}-*${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}*"
 		;;
 	log)
 		upload ${ARG} ${LOGSDIR} "${PRODUCT_VERSION}-*"

@@ -36,7 +36,7 @@ for ARG in ${@}; do
 	arm)
 		echo ">>> Renaming arm image: ${PRODUCT_VERSION}"
 		for FILE in $(find ${IMAGESDIR} -name \
-		    "*-arm-${PRODUCT_ARCH}-${PRODUCT_DEVICE}.*"); do
+		    "*-arm-${PRODUCT_DEVICE}-${PRODUCT_ARCH}.*"); do
 		    mv ${FILE} ${IMAGESDIR}/${PRODUCT_NAME}${PRODUCT_SUFFIX}-${PRODUCT_VERSION}-arm-${FILE##*-arm-}
 		done
 		;;
@@ -61,8 +61,7 @@ for ARG in ${@}; do
 		generate_signature ${BASESET}
 		echo ">>> Renaming base set: ${PRODUCT_VERSION}"
 		for FILE in $(find ${SETSDIR} -name \
-		    "base-*-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.*"); do
-			# XXX likely doesn't work for PRODUCT_DEVICE
+		    "base-*-${PRODUCT_ARCH}.*"); do
 			mv ${FILE} ${SETSDIR}/base-${PRODUCT_VERSION}-${FILE##*-}
 		done
 		;;
@@ -90,8 +89,7 @@ for ARG in ${@}; do
 		generate_signature ${KERNELSET}
 		echo ">>> Renaming kernel set: ${PRODUCT_VERSION}"
 		for FILE in $(find ${SETSDIR} -name \
-		    "kernel-*-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.*"); do
-			# XXX likely doesn't work for PRODUCT_DEVICE
+		    "kernel-*-${PRODUCT_ARCH}.*"); do
 			mv ${FILE} ${SETSDIR}/${KERNEL_NAME}-${PRODUCT_VERSION}-${FILE##*-}
 		done
 		;;

@@ -50,7 +50,6 @@ while getopts ${OPTS} OPT; do
 		export COREDIR=${OPTARG}
 		;;
 	d)
-		export PRODUCT_DEVICE_REAL=${OPTARG}
 		export PRODUCT_DEVICE=${OPTARG}
 		;;
 	D)
@@ -166,7 +165,7 @@ PORTSREFDIR
 PRODUCT_ABI
 PRODUCT_ARCH
 PRODUCT_COMSPEED
-PRODUCT_DEVICE_REAL
+PRODUCT_DEVICE
 PRODUCT_EMAIL
 PRODUCT_GITBASE
 PRODUCT_KERNEL
@@ -209,11 +208,11 @@ export DEVICEDIR="${TOOLSDIR}/device"
 export PACKAGESDIR="/.pkg"
 
 # load device-specific environment
-if [ ! -f ${DEVICEDIR}/${PRODUCT_DEVICE_REAL}.conf ]; then
-	echo ">>> No configuration found for device ${PRODUCT_DEVICE_REAL}." >&2
+if [ ! -f ${DEVICEDIR}/${PRODUCT_DEVICE}.conf ]; then
+	echo ">>> No configuration found for device ${PRODUCT_DEVICE}." >&2
 	exit 1
 fi
-. ${DEVICEDIR}/${PRODUCT_DEVICE_REAL}.conf
+. ${DEVICEDIR}/${PRODUCT_DEVICE}.conf
 
 # get the current version for the selected source repository
 SRCREVISION=unknown
@@ -647,7 +646,7 @@ setup_xbase()
 		XTOOLS="${XTOOLS} ${XTOOL}"
 	done
 
-	tar -C ${1} -xpf ${SETSDIR}/base-*-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.txz ${XTOOLS}
+	tar -C ${1} -xpf ${SETSDIR}/base-*-${PRODUCT_ARCH}.txz ${XTOOLS}
 }
 
 setup_xtools()
@@ -741,7 +740,7 @@ setup_base()
 {
 	echo ">>> Setting up base in ${1}"
 
-	tar -C ${1} -xpf ${SETSDIR}/base-*-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.txz
+	tar -C ${1} -xpf ${SETSDIR}/base-*-${PRODUCT_ARCH}.txz
 	rm -f ${1}/.abi_hint
 
 	# /home is needed for LiveCD images, and since it
@@ -759,7 +758,7 @@ setup_kernel()
 {
 	echo ">>> Setting up kernel in ${1}"
 
-	tar -C ${1} -xpf ${SETSDIR}/kernel-*-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.txz
+	tar -C ${1} -xpf ${SETSDIR}/kernel-*-${PRODUCT_ARCH}.txz
 	rm -f ${1}/.abi_hint
 }
 
@@ -907,22 +906,13 @@ find_image()
 find_set()
 {
 	case ${1} in
-	base)
-		echo $(find ${SETSDIR} -name "base-*-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.txz")
-		;;
 	distfiles)
 		echo $(find ${SETSDIR} -name "distfiles-*.tar")
-		;;
-	kernel-dbg)
-		echo $(find ${SETSDIR} -name "kernel-dbg-*-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.txz")
-		;;
-	kernel)
-		echo $(find ${SETSDIR} -name "kernel-*-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.txz")
 		;;
 	aux|packages|pkgbase|release)
 		echo $(find ${SETSDIR} -name "${1}-*-${PRODUCT_ARCH}.tar")
 		;;
-	tests|xtools)
+	base|kernel|kernel-dbg|tests|xtools)
 		echo $(find ${SETSDIR} -name "${1}-*-${PRODUCT_ARCH}.txz")
 		;;
 	*)
@@ -1338,18 +1328,18 @@ _setup_extras_generic()
 
 _setup_extras_device()
 {
-	if [ ! -f ${DEVICEDIR}/${PRODUCT_DEVICE_REAL}.conf ]; then
+	if [ ! -f ${DEVICEDIR}/${PRODUCT_DEVICE}.conf ]; then
 		return
 	fi
 
 	unset -f ${2}_hook
 
-	. ${DEVICEDIR}/${PRODUCT_DEVICE_REAL}.conf
+	. ${DEVICEDIR}/${PRODUCT_DEVICE}.conf
 
 	if [ -n "$(type ${2}_hook 2> /dev/null)" ]; then
-		echo ">>> Begin ${PRODUCT_DEVICE_REAL} extra: ${2}_hook"
+		echo ">>> Begin ${PRODUCT_DEVICE} extra: ${2}_hook"
 		${2}_hook ${1}
-		echo ">>> End ${PRODUCT_DEVICE_REAL} extra: ${2}_hook"
+		echo ">>> End ${PRODUCT_DEVICE} extra: ${2}_hook"
 	fi
 }
 

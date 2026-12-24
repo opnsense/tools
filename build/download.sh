@@ -39,7 +39,11 @@ download()
 
 for ARG in ${@}; do
 	case ${ARG} in
-	arm|dvd|nano|serial|vga|vm)
+	arm)
+		sh ./clean.sh ${ARG}
+		download ${ARG} ${IMAGESDIR} "*-${ARG}-${PRODUCT_DEVICE}-*"
+		;;
+	dvd|nano|serial|vga|vm)
 		sh ./clean.sh ${ARG}
 		download ${ARG} ${IMAGESDIR} "*-${ARG}-*"
 		;;

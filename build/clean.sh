@@ -35,15 +35,11 @@ for ARG in ${@}; do
 	case ${ARG} in
 	arm)
 		echo ">>> Removing arm image"
-		rm -f ${IMAGESDIR}/*-arm-${PRODUCT_ARCH}-${PRODUCT_DEVICE}.img*
+		rm -f ${IMAGESDIR}/*-arm-${PRODUCT_DEVICE}-${PRODUCT_ARCH}.img*
 		;;
-	aux|pkgbase|tests|xtools)
+	aux|base|kernel|pkgbase|tests|xtools)
 		echo ">>> Removing ${ARG} set"
 		rm -f ${SETSDIR}/${ARG}-*-${PRODUCT_ARCH}.*
-		;;
-	base)
-		echo ">>> Removing base set"
-		rm -f ${SETSDIR}/base-*-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.*
 		;;
 	core)
 		echo ">>> Removing core from packages set"
@@ -74,10 +70,6 @@ for ARG in ${@}; do
 		;;
 	images)
 		setup_stage ${IMAGESDIR}
-		;;
-	kernel)
-		echo ">>> Removing kernel set"
-		rm -f ${SETSDIR}/kernel-*-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.*
 		;;
 	logs)
 		setup_stage ${LOGSDIR}

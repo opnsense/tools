@@ -37,7 +37,7 @@ if [ ${PRODUCT_ARCH} != aarch64 ]; then
 	exit 1
 fi
 
-check_image ${SELF} ${@}
+check_image ${SELF}-${PRODUCT_DEVICE} ${@}
 
 ARMSIZE="5G"
 
@@ -45,7 +45,7 @@ if [ -n "${1}" ]; then
 	ARMSIZE=${1}
 fi
 
-ARMIMG="${IMAGESDIR}/${PRODUCT_RELEASE}-arm-${PRODUCT_ARCH}${PRODUCT_DEVICE+"-${PRODUCT_DEVICE}"}.img"
+ARMIMG="${IMAGESDIR}/${PRODUCT_RELEASE}-arm-${PRODUCT_DEVICE}-${PRODUCT_ARCH}.img"
 ARMLABEL="${PRODUCT_NAME}_ARM"
 
 sh ./clean.sh ${SELF}
